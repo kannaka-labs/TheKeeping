@@ -1,0 +1,21 @@
+/* The Keeping: the part of the page that is for agents. Same glass, same two-handed honesty; three labels here, drawn alike. */
+.agents { margin-top: 3.6rem; padding: 1.6rem; }
+.agents h2 { font-size: 1.7rem; margin-bottom: 0.5rem; }
+.agents p { margin: 0.7rem 0 0; color: #e4dbcb; }
+.agents p.quiet-h { margin: 0 0 0.7rem; color: var(--soft); }
+.agents .three { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.7rem; }
+.agents .three li { padding: 0.8rem 0.9rem; border: 1.5px solid rgba(255, 255, 255, 0.14); border-radius: 12px; background: rgba(0, 0, 0, 0.28); }
+.agents .three code { display: block; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.82rem; letter-spacing: 0.06em; color: var(--soft); }
+.agents .three b { display: block; margin-top: 0.2rem; font-size: 1.02rem; font-weight: 600; color: var(--paper); }
+.agents pre {
+  margin: 1.2rem 0 0; padding: 1rem 1.1rem; overflow-x: auto; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.45); font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.84rem; line-height: 1.6; color: #e9e1d2;
+}
+.agents .get {
+  display: inline-block; margin-top: 1.3rem; padding: 0.8rem 1.5rem; border-radius: 999px; border: 1.5px solid rgba(255, 255, 255, 0.24);
+  color: var(--paper); text-decoration: none; font-size: 1.02rem; transition: border-color 0.2s, background 0.2s;
+}
+.agents .get:hover { border-color: var(--paper); background: rgba(255, 255, 255, 0.06); }
+.agents .get:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+.agents p.small { font-family: var(--sans); font-size: 0.84rem; color: var(--soft); }
+@media (max-width: 34rem) { .agents .three { grid-template-columns: 1fr; } .agents { padding: 1.2rem; } }

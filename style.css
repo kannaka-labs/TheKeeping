@@ -1,0 +1,168 @@
+/* The Keeping. No outside fonts, pictures or styles: the page asks no other host for anything.
+   The two kinds, amber and teal, are drawn alike in size, weight and glow everywhere: neither reads as worth more. */
+:root {
+  --night: #07060d;
+  --glass: rgba(22, 19, 36, 0.62);
+  --glass-edge: rgba(255, 255, 255, 0.1);
+  --paper: #f4ecdc;
+  --soft: #b9b0c9;
+  --dim: #7d7591;
+  --said: #ffb05c;
+  --lived: #5edccd;
+  --ember: #ff5a3c;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+html { background: var(--night); }
+body { margin: 0; min-height: 100vh; color: var(--paper); font-family: var(--serif); font-size: 18px; line-height: 1.55; overflow-x: hidden; }
+.sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.veil {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(90rem 34rem at 50% -8rem, rgba(120, 70, 200, 0.2), transparent 70%),
+    radial-gradient(50rem 40rem at 0% 100%, rgba(255, 176, 92, 0.07), transparent 70%),
+    radial-gradient(50rem 40rem at 100% 100%, rgba(94, 220, 205, 0.07), transparent 70%);
+}
+.page { position: relative; z-index: 1; max-width: 46rem; margin: 0 auto; padding: 4.5rem 1.25rem 5rem; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---- head ---- */
+.head { text-align: center; margin-bottom: 3rem; }
+.mark { position: relative; width: 4.6rem; height: 4.6rem; margin: 0 auto 1.4rem; }
+.mark i { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid rgba(244, 236, 220, 0.75); animation: ring 5.4s ease-out infinite; }
+.mark i:nth-child(2) { animation-delay: 1.8s; }
+.mark i:nth-child(3) { animation-delay: 3.6s; }
+@keyframes ring { 0% { transform: scale(0.18); opacity: 0; } 18% { opacity: 0.95; } 100% { transform: scale(1); opacity: 0; } }
+h1 {
+  margin: 0 0 1.1rem; font-size: clamp(3rem, 12vw, 5.6rem); font-weight: 500; line-height: 1; letter-spacing: 0.01em;
+  background: linear-gradient(100deg, var(--said) 0%, #fff6e6 34%, #fff6e6 66%, var(--lived) 100%);
+  background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: sheen 14s ease-in-out infinite alternate; text-shadow: 0 0 60px rgba(255, 246, 230, 0.12);
+}
+@keyframes sheen { from { background-position: 0% 0; } to { background-position: 100% 0; } }
+.promise { margin: 0 auto; max-width: 35rem; font-size: 1.16rem; font-style: italic; color: #e4dbcb; }
+.stat { margin: 1.4rem 0 0; min-height: 1.2em; font-family: var(--sans); font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--soft); }
+
+/* ---- glass ---- */
+.panel {
+  background: var(--glass); border: 1px solid var(--glass-edge); border-radius: 14px;
+  -webkit-backdrop-filter: blur(14px) saturate(130%); backdrop-filter: blur(14px) saturate(130%);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+.write { padding: 1.6rem; }
+.quiet-h { margin: 0 0 0.7rem; font-family: var(--sans); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--soft); }
+textarea {
+  width: 100%; font: inherit; font-size: 1.15rem; color: var(--paper); background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 10px; padding: 0.9rem 1rem; resize: vertical;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+textarea::placeholder { color: var(--dim); }
+textarea:focus { outline: none; border-color: rgba(244, 236, 220, 0.6); box-shadow: 0 0 0 4px rgba(244, 236, 220, 0.09), 0 0 40px rgba(160, 120, 255, 0.14); }
+button:focus-visible, input:focus-visible + span, input:focus-visible + .choice-body { outline: 2px solid var(--paper); outline-offset: 3px; }
+
+.ask { border: 0; padding: 0; margin: 1.5rem 0 0; }
+.ask legend { padding: 0; margin-bottom: 0.7rem; font-size: 1.08rem; color: #ece3d3; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+.choice input, .pill input { position: absolute; opacity: 0; pointer-events: none; }
+.choice-body {
+  display: block; height: 100%; padding: 0.95rem 1rem; border: 1.5px solid rgba(255, 255, 255, 0.14); border-radius: 12px;
+  background: rgba(0, 0, 0, 0.28); cursor: pointer; transition: border-color 0.2s, box-shadow 0.25s, background 0.2s, transform 0.15s;
+}
+.choice-body:hover { transform: translateY(-1px); border-color: rgba(255, 255, 255, 0.3); }
+.choice-body b { display: block; font-size: 1.3rem; font-weight: 600; }
+.choice-body small { display: block; font-family: var(--sans); font-size: 0.8rem; color: var(--soft); }
+.choice input[value="said"]:checked + .choice-body { border-color: var(--said); background: rgba(255, 176, 92, 0.1); box-shadow: 0 0 34px rgba(255, 176, 92, 0.28), inset 0 0 24px rgba(255, 176, 92, 0.07); }
+.choice input[value="said"]:checked + .choice-body b { color: var(--said); }
+.choice input[value="lived"]:checked + .choice-body { border-color: var(--lived); background: rgba(94, 220, 205, 0.1); box-shadow: 0 0 34px rgba(94, 220, 205, 0.28), inset 0 0 24px rgba(94, 220, 205, 0.07); }
+.choice input[value="lived"]:checked + .choice-body b { color: var(--lived); }
+
+.row { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+.pill span {
+  display: inline-block; padding: 0.5rem 1.05rem; border: 1.5px solid rgba(255, 255, 255, 0.14); border-radius: 999px;
+  background: rgba(0, 0, 0, 0.28); font-family: var(--sans); font-size: 0.92rem; color: #e4dbcb; cursor: pointer; transition: all 0.2s;
+}
+.pill span:hover { border-color: rgba(255, 255, 255, 0.3); }
+.pill input:checked + span { background: var(--paper); border-color: var(--paper); color: #14111f; box-shadow: 0 0 26px rgba(244, 236, 220, 0.3); }
+
+.keep-row { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: 1.6rem; }
+button { font: inherit; cursor: pointer; }
+.keep {
+  padding: 0.85rem 1.7rem; border: 0; border-radius: 999px; font-size: 1.08rem; font-weight: 600; color: #14111f;
+  background: linear-gradient(100deg, var(--said), #fff6e6 50%, var(--lived)); background-size: 180% 100%;
+  box-shadow: 0 8px 34px rgba(244, 236, 220, 0.22); transition: transform 0.15s, box-shadow 0.25s, background-position 0.6s, opacity 0.2s;
+}
+.keep:hover:not(:disabled) { transform: translateY(-2px); background-position: 100% 0; box-shadow: 0 12px 44px rgba(244, 236, 220, 0.34); }
+.keep:active:not(:disabled) { transform: translateY(0) scale(0.98); }
+.keep:disabled { opacity: 0.28; cursor: not-allowed; box-shadow: none; }
+.need { margin: 0; font-family: var(--sans); font-size: 0.85rem; color: var(--soft); }
+
+/* ---- kept ---- */
+.kept { margin-top: 3.6rem; }
+.kept-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 0.6rem; }
+h2 { margin: 0; font-size: 1.7rem; font-weight: 500; }
+.legend { margin: 0; font-family: var(--sans); font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft); }
+.dot { display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 50%; margin: 0 0.4rem 0 0.9rem; vertical-align: baseline; }
+.dot-said { background: var(--said); box-shadow: 0 0 10px var(--said); }
+.dot-lived { background: var(--lived); box-shadow: 0 0 10px var(--lived); }
+.gone { margin: 1.1rem 0 0; padding: 0.6rem 1rem; border-left: 2px solid var(--soft); background: rgba(255, 255, 255, 0.05); font-style: italic; color: #e4dbcb; animation: arrive 0.5s ease-out; }
+.empty { margin: 1.8rem 0 0; color: var(--dim); font-style: italic; }
+.lines { list-style: none; margin: 1.3rem 0 0; padding: 0; display: grid; gap: 1rem; }
+.line {
+  position: relative; overflow: hidden; padding: 1.1rem 1.25rem 1.2rem; border-radius: 12px; border: 1px solid var(--glass-edge);
+  background: var(--glass); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45); transition: opacity 0.9s linear, border-color 0.25s, transform 0.2s;
+}
+.line::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; }
+.line.said::before { background: var(--said); box-shadow: 0 0 22px 2px rgba(255, 176, 92, 0.6); }
+.line.lived::before { background: var(--lived); box-shadow: 0 0 22px 2px rgba(94, 220, 205, 0.6); }
+.line:hover { transform: translateX(3px); border-color: rgba(255, 255, 255, 0.24); }
+.line.arriving { animation: arrive 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes arrive { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+/* Forgetting: the card lifts and is gone. Nothing of it is left behind, and no word of it rides the dust. */
+.line.going { pointer-events: none; animation: going 0.8s ease-in forwards; }
+@keyframes going { to { opacity: 0; transform: translateY(-22px) scale(0.985); filter: blur(9px); } }
+.line-top, .line-bottom { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap; }
+.label { font-family: var(--sans); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+.label-said { color: var(--said); }
+.label-lived { color: var(--lived); }
+.at, .left { font-family: var(--sans); font-size: 0.8rem; color: var(--soft); }
+.text { margin: 0.65rem 0 0.8rem; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 1.22rem; line-height: 1.5; color: #fbf5e8; }
+.fading .left { color: var(--ember); font-weight: 600; }
+.forget-one { border: 0; background: none; padding: 0.2rem 0; font-family: var(--sans); font-size: 0.8rem; color: var(--dim); text-decoration: underline; text-underline-offset: 3px; }
+.forget-one:hover { color: var(--paper); }
+/* The wick: how much of this line's time is left. */
+.wick { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(255, 255, 255, 0.06); }
+.wick i { display: block; height: 100%; width: 100%; transition: width 1s linear; }
+.said .wick i { background: var(--said); box-shadow: 0 0 10px var(--said); }
+.lived .wick i { background: var(--lived); box-shadow: 0 0 10px var(--lived); }
+.fading .wick i { background: var(--ember); box-shadow: 0 0 10px var(--ember); }
+
+/* ---- doors ---- */
+.doors { margin-top: 3.6rem; display: flex; flex-wrap: wrap; gap: 0.9rem; align-items: flex-start; }
+.forget-all {
+  padding: 0.85rem 1.5rem; border: 1.5px solid var(--ember); border-radius: 999px; background: rgba(255, 90, 60, 0.12);
+  color: #ffd9cf; font-size: 1.04rem; transition: background 0.2s, box-shadow 0.25s, color 0.2s;
+}
+.forget-all:hover { background: var(--ember); color: #1a0703; box-shadow: 0 0 44px rgba(255, 90, 60, 0.5); }
+.copy-out { padding: 0.85rem 1.5rem; border: 1.5px solid rgba(255, 255, 255, 0.2); border-radius: 999px; background: transparent; color: var(--paper); font-size: 1.04rem; transition: border-color 0.2s, background 0.2s; }
+.copy-out:hover { border-color: var(--paper); background: rgba(255, 255, 255, 0.06); }
+.out-box { flex-basis: 100%; padding: 1.1rem; }
+.out-box p { margin: 0 0 0.7rem; font-family: var(--sans); font-size: 0.88rem; color: var(--soft); }
+.out-box textarea { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88rem; }
+
+.foot { margin-top: 4rem; padding-top: 1.4rem; border-top: 1px solid rgba(255, 255, 255, 0.1); text-align: center; }
+.limit { margin: 0 0 0.7rem; font-style: italic; color: #d9cfbe; }
+.made { margin: 0; font-family: var(--sans); font-size: 0.76rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); }
+
+@media (max-width: 30rem) { .pair { grid-template-columns: 1fr; } .page { padding-top: 3rem; } .write { padding: 1.2rem; } }
+/* Still, and still true: nothing travels or flickers, and what is gone is not shown. */
+@media (prefers-reduced-motion: reduce) {
+  .mark i { animation: none; opacity: 0.5; }
+  .mark i:nth-child(2) { transform: scale(0.66); } .mark i:nth-child(3) { transform: scale(0.33); }
+  h1 { animation: none; }
+  .line, .wick i, .choice-body, .keep { transition: none; }
+  .line.arriving, .gone { animation: none; }
+  .line.going { animation: none; display: none; }
+  .line:hover, .choice-body:hover, .keep:hover:not(:disabled) { transform: none; }
+}

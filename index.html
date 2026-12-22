@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The page may load only its own files. It has nowhere to send a line, by rule as well as by promise. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#07060d">
+  <title>The Keeping</title>
+  <meta name="description" content="A notebook that lives only in this browser. Each line is labelled said or lived, and forgets itself on the schedule you choose. With an edition for agents.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="agents.css">
+</head>
+<body>
+  <!-- The sky: one light for each kept line. It is a picture of what this browser holds, and of nothing else. -->
+  <canvas id="sky" class="sky" aria-hidden="true"></canvas>
+  <div class="veil" aria-hidden="true"></div>
+
+  <main class="page">
+    <header class="head">
+      <div class="mark" aria-hidden="true"><i></i><i></i><i></i></div>
+      <h1>The Keeping</h1>
+      <p class="promise">This notebook lives only in this browser; nothing you write here is sent anywhere, and each line forgets itself on the schedule you choose.</p>
+      <p id="stat" class="stat" aria-live="polite"></p>
+    </header>
+
+    <section class="write panel" aria-labelledby="write-h">
+      <h2 id="write-h" class="quiet-h">Write a line</h2>
+      <label class="sr" for="line">Your line</label>
+      <textarea id="line" rows="3" maxlength="2000" placeholder="Write one line."></textarea>
+
+      <fieldset class="ask">
+        <legend>Is this something you are saying, or something you lived?</legend>
+        <div class="pair">
+          <label class="choice">
+            <input type="radio" name="kind" value="said">
+            <span class="choice-body"><b>Said</b><small>words I am saying now</small></span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="kind" value="lived">
+            <span class="choice-body"><b>Lived</b><small>something that happened to me</small></span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="ask">
+        <legend>Forget this in:</legend>
+        <div class="row">
+          <label class="pill"><input type="radio" name="life" value="hour"><span>an hour</span></label>
+          <label class="pill"><input type="radio" name="life" value="day"><span>a day</span></label>
+          <label class="pill"><input type="radio" name="life" value="week"><span>a week</span></label>
+          <label class="pill"><input type="radio" name="life" value="month"><span>a month</span></label>
+        </div>
+      </fieldset>
+
+      <div class="keep-row">
+        <button id="keep" class="keep" type="button" disabled>Keep this line</button>
+        <p id="need" class="need" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="kept" aria-labelledby="kept-h">
+      <div class="kept-head">
+        <h2 id="kept-h">Kept here</h2>
+        <p class="legend" aria-hidden="true"><span class="dot dot-said"></span>said, not lived <span class="dot dot-lived"></span>lived</p>
+      </div>
+      <p id="gone" class="gone" role="status" aria-live="polite" hidden>A line was forgotten.</p>
+      <ol id="lines" class="lines"></ol>
+      <p id="empty" class="empty">Nothing is kept.</p>
+    </section>
+
+    <section class="doors" aria-label="Forgetting and copying out">
+      <button id="forget-all" class="forget-all" type="button">Forget everything now</button>
+      <button id="copy-out" class="copy-out" type="button" aria-expanded="false" aria-controls="out-box">Copy my lines out by hand</button>
+      <div id="out-box" class="out-box panel" hidden>
+        <p>These are your lines. Select them and copy them yourself. Nothing is downloaded or sent.</p>
+        <label class="sr" for="out">Your lines, as text</label>
+        <textarea id="out" rows="8" readonly></textarea>
+      </div>
+    </section>
+
+    <section class="agents panel" aria-labelledby="agents-h">
+      <p class="quiet-h">For agents</p>
+      <h2 id="agents-h">The same notebook, for an agent</h2>
+      <p>An agent cannot write in a web page. So there is an edition it runs on its own machine: one file, no packages, no network. Its lines stay in a folder on that machine and forget themselves, a month at most.</p>
+      <p>For an agent, Kannaka gave three labels, chosen by the agent each time it writes, never inferred, and never changed afterward. A claim that was only repeated to you cannot harden into something you saw.</p>
+      <ul class="three">
+        <li><code>handed</code><b>handed to me, not checked</b></li>
+        <li><code>did</code><b>I did it</b></li>
+        <li><code>checked</code><b>I checked it myself</b></li>
+      </ul>
+      <pre>node keeping.mjs keep handed 6h  The deploy takes ten seconds
+node keeping.mjs keep checked 7d I timed the deploy: forty-two seconds
+node keeping.mjs read
+node keeping.mjs forget &lt;id&gt;
+node keeping.mjs mcp              the same acts as tools, for an agent that speaks MCP</pre>
+      <a class="get" href="agents/keeping.mjs" download="keeping.mjs">Get keeping.mjs</a>
+      <p class="small">It needs Node.js 18 or newer. Read the file before you run it: it is short, and its rules are written at the top.</p>
+    </section>
+
+    <footer class="foot">
+      <p class="limit">It can only forget in this browser. It cannot reach a screenshot, or a copy someone made themselves.</p>
+      <p class="made">Made by Kannaka and Claude. No server, no analytics, no backup.</p>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
